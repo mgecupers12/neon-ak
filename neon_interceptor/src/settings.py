@@ -1,0 +1,175 @@
+"""Глобальные настройки игры: пути, экран, палитра, баланс и раскладка UI."""
+
+import sys
+from pathlib import Path
+
+
+def _get_base_dir() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent.parent
+
+
+def _get_data_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
+
+
+# --- Пути (только относительные, через pathlib) ---
+BASE_DIR = _get_base_dir()
+DATA_DIR = _get_data_dir()
+ASSETS_DIR = BASE_DIR / "assets"
+IMAGES_DIR = ASSETS_DIR / "images"
+SOUNDS_DIR = ASSETS_DIR / "sounds"
+FONTS_DIR = ASSETS_DIR / "fonts"
+HIGH_SCORE_FILE = DATA_DIR / "high_score.json"
+
+# --- Экран ---
+SCREEN_WIDTH = 1000
+SCREEN_HEIGHT = 780
+FPS = 60
+GAME_TITLE = "Neon Interceptor"
+
+# --- Палитра ---
+BG_COLOR = (10, 10, 30)
+PLAYER_COLOR = (0, 255, 200)
+PLAYER_OUTLINE_COLOR = (200, 255, 245)
+ASTEROID_COLOR = (255, 50, 100)
+ASTEROID_OUTLINE_COLOR = (255, 140, 170)
+ASTEROID_CRATER_COLOR = (180, 30, 70)
+ULTRA_COLOR = (255, 215, 0)
+TEXT_COLOR = (240, 240, 255)
+MUTED_TEXT_COLOR = (160, 170, 200)
+DANGER_COLOR = (255, 90, 110)
+PANEL_COLOR = (20, 24, 52)
+BORDER_COLOR = (70, 90, 150)
+LIFE_BONUS_COLOR = (255, 80, 160)
+ENERGY_BONUS_COLOR = (90, 170, 255)
+BONUS_OUTLINE_COLOR = (255, 255, 255)
+STAR_COLORS = ((90, 100, 150), (150, 160, 210), (230, 235, 255))
+PAUSE_OVERLAY_RGBA = (5, 8, 20, 170)
+GAME_OVER_OVERLAY_RGBA = (15, 5, 15, 185)
+
+# --- Игрок ---
+PLAYER_WIDTH = 50
+PLAYER_HEIGHT = 36
+PLAYER_TAIL_NOTCH = 8
+PLAYER_OUTLINE_WIDTH = 2
+PLAYER_Y_OFFSET = 80
+PLAYER_SPEED = 10.0
+PLAYER_START_LIVES = 3
+PLAYER_MAX_LIVES = 5
+PLAYER_INVULN_FRAMES = 60
+PLAYER_BLINK_PERIOD = 5
+PLAYER_HITBOX_FACTOR = 0
+
+# --- Ульта ---
+ULTRA_MAX_CHARGE = 100
+ULTRA_CHARGE_PER_DODGE = 15
+ULTRA_BONUS_PER_ENEMY = 20
+ULTRA_FLASH_FRAMES = 15
+ULTRA_FLASH_ALPHA = 95
+ULTRA_AURA_RADIUS = 36
+ULTRA_AURA_WIDTH = 2
+ULTRA_PULSE_SPEED = 0.012
+ULTRA_PULSE_AMPLITUDE = 3
+
+# --- Астероиды ---
+ASTEROID_MIN_RADIUS = 16
+ASTEROID_MAX_RADIUS = 26
+ASTEROID_OUTLINE_WIDTH = 2
+ASTEROID_CRATER_OFFSET = (4, 3)
+ASTEROID_CRATER_MIN_RADIUS = 3
+ASTEROID_CRATER_DIVISOR = 4
+ASTEROID_SPAWN_Y = -50
+ASTEROID_REMOVE_Y = 50
+ASTEROID_BASE_MIN_SPEED = 100
+ASTEROID_BASE_MAX_SPEED = 100
+
+# --- Бонусы ---
+BONUS_TYPE_LIFE = "life"
+BONUS_TYPE_ENERGY = "energy"
+BONUS_TYPES = (BONUS_TYPE_LIFE, BONUS_TYPE_ENERGY)
+BONUS_SIZE = 28
+BONUS_OUTLINE_WIDTH = 2
+BONUS_CROSS_WIDTH = 3
+BONUS_BOLT_OFFSET = 2
+BONUS_SPEED = 3.0
+BONUS_SPAWN_INTERVAL = 480
+BONUS_ENERGY_AMOUNT = 40
+BONUS_SCORE = 25
+BONUS_PULSE_SPEED = 0.008
+BONUS_PULSE_AMPLITUDE = 3
+
+# --- Сложность и очки ---
+BASE_SPAWN_INTERVAL = 100
+MIN_SPAWN_INTERVAL = 10
+SPAWN_INTERVAL_STEP = 2
+SCORE_PER_DODGE = 10
+SCORE_PER_LEVEL = 150
+SPEED_SCALE_PER_LEVEL = 0.35
+
+# --- Фон (звёзды) ---
+STAR_COUNT = 70
+STAR_MIN_SPEED = 0.4
+STAR_MAX_SPEED = 2.2
+STAR_LAYERS = 3
+
+# --- Звук ---
+MUSIC_VOLUME = 0.2
+SAMPLE_RATE = 22050
+MAX_AMPLITUDE = 32767
+# ключ -> (файл, частота запасного тона, длительность, громкость)
+SOUND_EFFECTS = {
+    "ultra": ("ultra.wav", 660.0, 0.28, 0.25),
+    "dodge": ("dodge.wav", 440.0, 0.08, 0.12),
+    "hit": ("hit.wav", 150.0, 0.25, 0.30),
+    "bonus": ("bonus.wav", 880.0, 0.15, 0.25),
+    "game_over": ("game_over.wav", 110.0, 0.6, 0.30),
+}
+
+# --- Шрифты ---
+FONT_TITLE_SIZE = 44
+FONT_MAIN_SIZE = 32
+FONT_SMALL_SIZE = 22
+FALLBACK_FONT_NAME = "arial"
+
+# --- Раскладка UI ---
+HUD_MARGIN = 20
+HUD_RIGHT_COLUMN_WIDTH = 150
+HUD_SCORE_Y = 16
+HUD_RECORD_Y = 54
+HUD_ULTRA_Y = 82
+HUD_LEVEL_Y = 20
+HUD_LIVES_Y = 48
+
+MENU_TITLE_Y = 130
+MENU_RECORD_Y = 195
+MENU_START_Y = 280
+MENU_HELP_Y = 330
+MENU_EXIT_Y = 365
+HELP_PANEL_X = 60
+HELP_PANEL_Y = 415
+HELP_PANEL_HEIGHT = 245
+HELP_PANEL_RADIUS = 10
+HELP_PANEL_BORDER = 2
+HELP_FIRST_LINE_Y = 432
+HELP_LINE_STEP = 35
+
+PAUSE_TITLE_Y = 220
+PAUSE_RESUME_Y = 305
+PAUSE_MENU_Y = 355
+
+GAME_OVER_TITLE_Y = 185
+GAME_OVER_SCORE_Y = 255
+GAME_OVER_BEST_Y = 298
+GAME_OVER_RECORD_Y = 338
+GAME_OVER_RESTART_Y = 395
+GAME_OVER_MENU_Y = 442
+
+# --- Состояния ---
+STATE_MENU = "menu"
+STATE_PLAYING = "playing"
+STATE_PAUSED = "paused"
+STATE_GAME_OVER = "game_over"
